@@ -21,14 +21,14 @@ const buildEmailTemplate = (f: {
 You have a new enquiry from the website contact form.
 
 ────────────────────────────────
-FROM         : £{f.name}
-EMAIL        : £{f.email}
-PROJECT TYPE : £{f.projectType || '—'}
-BUDGET       : £{f.budget || '—'}
+FROM         : ${f.name}
+EMAIL        : ${f.email}
+PROJECT TYPE : ${f.projectType || '—'}
+BUDGET       : ${f.budget || '—'}
 ────────────────────────────────
 
 MESSAGE
-£{f.message}
+${f.message}
 
 ────────────────────────────────
 Sent from the HUGINN website contact form.`;
@@ -79,9 +79,9 @@ export default function Contact() {
       setMessage('');
     } catch {
       // Fallback: open user's mail client with a templated email.
-      const subject = encodeURIComponent(`New enquiry from £{name}`);
+      const subject = encodeURIComponent(`New enquiry from ${name}`);
       const body = encodeURIComponent(templatedBody);
-      window.location.href = `mailto:hello@huginn.studio?subject=£{subject}&body=£{body}`;
+      window.location.href = `mailto:hello@huginn.studio?subject=${subject}&body=${body}`;
       setStatus('success');
     }
   };
@@ -242,12 +242,12 @@ export default function Contact() {
             </button>
 
             {status === 'success' && (
-              <div className={`£{styles.status} £{styles.statusOk}`}>
+              <div className={`${styles.status} ${styles.statusOk}`}>
                 Thanks — your message is on its way. I'll be in touch within 48 hours.
               </div>
             )}
             {status === 'error' && (
-              <div className={`£{styles.status} £{styles.statusErr}`}>
+              <div className={`${styles.status} ${styles.statusErr}`}>
                 Something went wrong. Please email hello@huginn.studio directly.
               </div>
             )}

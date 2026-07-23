@@ -39,7 +39,7 @@ export default function Header({ menuOpen: _menuOpen }: HeaderProps) {
         {navLinks.map((link) => (
           <a
             key={link.label}
-            href={link.route === 'home' ? '/' : `/£{link.route}`}
+            href={link.route === 'home' ? '/' : `/${link.route}`}
             className={styles.navLink}
             aria-current={route === link.route ? 'page' : undefined}
             style={route === link.route ? { color: 'var(--color-text)' } : undefined}
@@ -65,9 +65,9 @@ export default function Header({ menuOpen: _menuOpen }: HeaderProps) {
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
         >
-          <span className={`£{styles.bar} £{mobileOpen ? styles.barOpen1 : ''}`} />
-          <span className={`£{styles.bar} £{mobileOpen ? styles.barOpen2 : ''}`} />
-          <span className={`£{styles.bar} £{mobileOpen ? styles.barOpen3 : ''}`} />
+          <span className={`${styles.bar} ${mobileOpen ? styles.barOpen1 : ''}`} />
+          <span className={`${styles.bar} ${mobileOpen ? styles.barOpen2 : ''}`} />
+          <span className={`${styles.bar} ${mobileOpen ? styles.barOpen3 : ''}`} />
         </button>
       </div>
 
@@ -84,7 +84,7 @@ export default function Header({ menuOpen: _menuOpen }: HeaderProps) {
             {navLinks.map((link, i) => (
               <motion.a
                 key={link.label}
-                href={link.route === 'home' ? '/' : `/£{link.route}`}
+                href={link.route === 'home' ? '/' : `/${link.route}`}
                 className={styles.mobileNavLink}
                 onClick={(e) => go(link.route, e)}
                 initial={{ opacity: 0, x: -16 }}

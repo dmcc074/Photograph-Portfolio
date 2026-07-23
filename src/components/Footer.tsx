@@ -26,7 +26,7 @@ export default function Footer({
     <footer className={styles.footer} role="contentinfo">
       {/* PREV — vertical text */}
       <button
-        className={`£{styles.edgeBtn} £{styles.prev}`}
+        className={`${styles.edgeBtn} ${styles.prev}`}
         aria-label="Previous slide"
         onClick={onPrev}
       >
@@ -39,13 +39,13 @@ export default function Footer({
       </span>
 
       {/* Center: progress */}
-      <div className={styles.progressWrapper} aria-label={`Slide £{currentLabel} of £{totalLabel}`}>
+      <div className={styles.progressWrapper} aria-label={`Slide ${currentLabel} of ${totalLabel}`}>
         <span className={styles.progressCount}>{currentLabel}</span>
 
         <div className={styles.progressTrack} role="progressbar" aria-valuenow={currentIndex + 1} aria-valuemin={1} aria-valuemax={totalSlides}>
           <motion.div
             className={styles.progressBar}
-            animate={{ width: `£{progress}%` }}
+            animate={{ width: `${progress}%` }}
             transition={{ duration: 0.55, ease: [0.4, 0, 0.2, 1] }}
           />
         </div>
@@ -58,7 +58,7 @@ export default function Footer({
 
       {/* NEXT — vertical text */}
       <button
-        className={`£{styles.edgeBtn} £{styles.next}`}
+        className={`${styles.edgeBtn} ${styles.next}`}
         aria-label="Next slide"
         onClick={onNext}
       >
