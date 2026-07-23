@@ -68,7 +68,7 @@ export default function Gallery({
             className={styles.panel}
             role="button"
             tabIndex={0}
-            aria-label={`${slide.title} — ${slide.category}. Press Enter to expand.`}
+            aria-label={`£{slide.title} — £{slide.category}. Press Enter to expand.`}
             aria-expanded={isExpanded(i)}
             animate={{ width: getPanelWidth(i, activeIndex, hoveredIndex) }}
             transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
@@ -83,7 +83,7 @@ export default function Gallery({
             {/* Background image */}
             <motion.div
               className={styles.panelBg}
-              style={{ backgroundImage: `url(${slide.coverImage})` }}
+              style={{ backgroundImage: `url(£{slide.coverImage})` }}
               animate={{
                 scale: isExpanded(i) ? 1.04 : isHovered(i) ? 1.05 : 1,
               }}
@@ -161,11 +161,11 @@ export default function Gallery({
           <div
             key={slide.id}
             className={styles.mobilePanel}
-            aria-label={`${slide.title} — ${slide.category}`}
+            aria-label={`£{slide.title} — £{slide.category}`}
           >
             <div
               className={styles.panelBg}
-              style={{ backgroundImage: `url(${slide.coverImage})` }}
+              style={{ backgroundImage: `url(£{slide.coverImage})` }}
             />
             <div className={styles.overlay} />
             <div className={styles.panelContent}>

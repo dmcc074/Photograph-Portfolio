@@ -1,33 +1,55 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Header.module.css';
+import { useRoute, Route } from '../router';
 
 interface HeaderProps {
   menuOpen: boolean;
 }
 
-const navLinks = ['HOME', 'ABOUT', 'WORK', 'CONTACT'];
+const navLinks: { label: string; route: Route }[] = [
+  { label: 'HOME', route: 'home' },
+  { label: 'ABOUT', route: 'about' },
+  { label: 'WORK', route: 'work' },
+  { label: 'CONTACT', route: 'contact' },
+];
 
 export default function Header({ menuOpen: _menuOpen }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { route, navigate } = useRoute();
+
+  const go = (r: Route, e: React.MouseEvent) => {
+    e.preventDefault();
+    navigate(r);
+    setMobileOpen(false);
+  };
 
   return (
     <header className={styles.header} role="banner">
-      {/* Logo */}
-      <a href="/" className={styles.logo} aria-label="HUGINN — Home">
+      <a
+        href="/"
+        className={styles.logo}
+        aria-label="HUGINN — Home"
+        onClick={(e) => go('home', e)}
+      >
         HUGINN
       </a>
 
-      {/* Desktop nav */}
       <nav className={styles.nav} aria-label="Primary navigation">
         {navLinks.map((link) => (
-          <a key={link} href="#" className={styles.navLink}>
-            {link}
+          <a
+            key={link.label}
+            href={link.route === 'home' ? '/' : `/£{link.route}`}
+            className={styles.navLink}
+            aria-current={route === link.route ? 'page' : undefined}
+            style={route === link.route ? { color: 'var(--color-text)' } : undefined}
+            onClick={(e) => go(link.route, e)}
+          >
+            {link.label}
           </a>
         ))}
       </nav>
 
-      {/* Right controls */}
       <div className={styles.controls}>
         <button
           className={styles.iconBtn}
@@ -37,20 +59,18 @@ export default function Header({ menuOpen: _menuOpen }: HeaderProps) {
           <SearchIcon />
         </button>
 
-        {/* Hamburger — mobile only */}
         <button
           className={styles.hamburger}
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((v) => !v)}
         >
-          <span className={`${styles.bar} ${mobileOpen ? styles.barOpen1 : ''}`} />
-          <span className={`${styles.bar} ${mobileOpen ? styles.barOpen2 : ''}`} />
-          <span className={`${styles.bar} ${mobileOpen ? styles.barOpen3 : ''}`} />
+          <span className={`£{styles.bar} £{mobileOpen ? styles.barOpen1 : ''}`} />
+          <span className={`£{styles.bar} £{mobileOpen ? styles.barOpen2 : ''}`} />
+          <span className={`£{styles.bar} £{mobileOpen ? styles.barOpen3 : ''}`} />
         </button>
       </div>
 
-      {/* Mobile drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
@@ -63,15 +83,15 @@ export default function Header({ menuOpen: _menuOpen }: HeaderProps) {
           >
             {navLinks.map((link, i) => (
               <motion.a
-                key={link}
-                href="#"
+                key={link.label}
+                href={link.route === 'home' ? '/' : `/£{link.route}`}
                 className={styles.mobileNavLink}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => go(link.route, e)}
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.06, duration: 0.28 }}
               >
-                {link}
+                {link.label}
               </motion.a>
             ))}
           </motion.nav>

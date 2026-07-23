@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# SPA fallback — every unknown path serves index.html so the client-side router can handle it.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
